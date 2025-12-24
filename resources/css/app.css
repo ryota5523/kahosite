@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Marcellus&family=Noto+Serif+JP:wght@200..900&family=Zen+Antique+Soft&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,3 +10,4 @@
 #menu.active {
     transform: translateX(0);
 }
+

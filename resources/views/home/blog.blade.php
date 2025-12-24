@@ -1,30 +1,52 @@
-@extends('layouts/app')
+@extends('layouts.app')
 
 @section('content')
-<div class="pt-14 w-screen">
-    <img src="/src/blog.png" alt="Blog Image" class="lg:w-1/2 lg:mx-auto">
-</div>
-<div class="px-6 w-screen">
-    <div class="mx-auto lg:w-1/2">
-        <div class="pt-3">
-            <ul class="pb-6">
-                @foreach ($blogs as $blog)
-                    <li class="p-3 mb-4 bg-white rounded-xl">
-                        <a href="{{ $blog->url }}" class="flex" target="blank">
-                            <img src="{{ $blog->image }}" alt="Blog Image" class="rounded-xl w-16 h-16 object-cover" loading="lazy">
-                            <div class="mt-2 ml-3">
-                                <p class="text-base text-blue-400">{{ $blog->date }}</p>
-                                <p class="text-lg text-gray-700">{{ $blog->title }}</p>
-                            </div>
-                        </a>
-                    </li>
-                @endforeach
-                <div class="flex justify-center mt-6">
-                    {{ $blogs->links() }}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8 text-center">日向坂46 ブログ一覧</h1>
+
+    @if(isset($error))
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <span class="block sm:inline">{{ $error }}</span>
+        </div>
+    @endif
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @if(count($blogs) > 0)
+            @foreach($blogs as $blog)
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    @if($blog->image)
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="{{ $blog->image }}" alt="{{ $blog->title }}" class="object-cover w-full h-full transform hover:scale-105 transition-transform duration-300">
+                        </div>
+                    @endif
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-500">{{ $blog->date }}</span>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-3 text-gray-800 hover:text-blue-600 transition-colors duration-300">
+                            <a href="{{ $blog->url }}" target="_blank" class="block">
+                                {{ $blog->title }}
+                            </a>
+                        </h2>
+                        <p class="text-gray-600 line-clamp-3">{{ $blog->content }}</p>
+                    </div>
                 </div>
-            </ul>
-            <!-- ページネーションのリンク -->
+            @endforeach
+        @else
+            <div class="col-span-full text-center py-12">
+                <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">現在、ブログ情報はありません。</span>
+                </div>
+            </div>
+        @endif
+    </div>
+
+    <div class="mt-8">
+        <div class="flex justify-center">
+            {{ $blogs->links('pagination::tailwind') }}
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 @endsection

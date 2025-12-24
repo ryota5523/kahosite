@@ -7,14 +7,20 @@ use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 class Kernel extends ConsoleKernel
 {
+    protected $commands = [
+        Commands\ScrapeBlogsCommand::class,
+    ];
+
     /**
      * Define the application's command schedule.
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->call(function () {
-            (new \App\Http\Controllers\BlogController())->scrapeBlog();
-        })->hourly(); // 例: 毎時実行
+        // 毎日午前3時にスクレイピングを実行
+        $schedule->command('blogs:scrape')->dailyAt('03:00');
+        
+        // テスト用：1時間ごとに実行
+        // $schedule->command('blogs:scrape')->hourly();
     }
     
     /**

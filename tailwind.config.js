@@ -14,6 +14,10 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                Marcellus: ['Marcellus', 'sans-serif'],
+                Lobster: ['Lobster', 'sans-serif'],
+                Zen: ['Zen Antique Soft', 'serif'],
+                Noto: ['Noto Serif JP', 'serif']
             },
         },
     },
