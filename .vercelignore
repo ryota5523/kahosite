@@ -1,0 +1,11 @@
+.git
+.github
+.vercel
+node_modules
+vendor
+.env
+.env.*
+!.env.example
+storage/logs/*
+tests
+.phpunit.cache
