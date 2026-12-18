@@ -6,7 +6,6 @@ window.Alpine = Alpine;
 Alpine.start();
 
 document.addEventListener('DOMContentLoaded', () => {
-    // メニューがあるページだけで初期化する
     const button = document.getElementById('button');
     const menu = document.getElementById('menu');
     const bars = document.getElementById('bars');
@@ -14,34 +13,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (button && menu) {
         button.addEventListener('click', () => {
-            const isOpen = menu.classList.toggle('active');
-            button.setAttribute('aria-expanded', String(isOpen));
-            bars?.classList.toggle('hidden', isOpen);
-            xmark?.classList.toggle('hidden', !isOpen);
+            const opened = menu.classList.toggle('active');
+            button.setAttribute('aria-expanded', String(opened));
+            bars?.classList.toggle('hidden', opened);
+            xmark?.classList.toggle('hidden', !opened);
         });
     }
 
-    // トップページのスライド画像がある場合だけ動かす
-    const slideImageSp = document.getElementById('slideImageSp');
-    const slideImagePc = document.getElementById('slideImagePc');
-
-    const slideImagesSp = ['/src/topsp.jpg', '/src/topsp2.jpg', '/src/topsp3.jpg'];
-    const slideImagesPc = ['/src/top.jpg', '/src/top2.jpg', '/src/top3.jpg'];
-
-    function startSlideshow(imageElement, imageList) {
-        if (!imageElement || imageList.length < 2) return;
-
-        let currentIndex = 0;
+    const startSlideshow = (element, images) => {
+        if (!element || images.length < 2) return;
+        let index = 0;
         window.setInterval(() => {
-            imageElement.style.opacity = '0';
+            element.style.opacity = '0';
             window.setTimeout(() => {
-                currentIndex = (currentIndex + 1) % imageList.length;
-                imageElement.src = imageList[currentIndex];
-                imageElement.style.opacity = '1';
+                index = (index + 1) % images.length;
+                element.src = images[index];
+                element.style.opacity = '1';
             }, 1000);
         }, 5000);
-    }
+    };
 
-    startSlideshow(slideImageSp, slideImagesSp);
-    startSlideshow(slideImagePc, slideImagesPc);
+    startSlideshow(document.getElementById('slideImageSp'), [
+        '/src/topsp.jpg', '/src/topsp2.jpg', '/src/topsp3.jpg'
+    ]);
+    startSlideshow(document.getElementById('slideImagePc'), [
+        '/src/top.jpg', '/src/top2.jpg', '/src/top3.jpg'
+    ]);
 });
