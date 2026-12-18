@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     // Laravelの実行時にViteサーバーやmanifestを参照しない。
-    // ビルド済みファイルをpublic/assetsへ固定名で出力する。
+    // CSSもJSから読み込み、固定名の静的ファイルとして出力する。
     build: {
         outDir: 'public/assets',
         emptyOutDir: false,
@@ -11,7 +11,6 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 app: 'resources/js/app.js',
-                styles: 'resources/css/app.css',
             },
             output: {
                 entryFileNames: 'site.js',
