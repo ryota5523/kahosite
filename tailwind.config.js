@@ -4,22 +4,26 @@ import aspectRatio from '@tailwindcss/aspect-ratio';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-    // Bladeだけでなく、PHP/JS側に書かれたクラスもビルド対象にする
     content: [
-        './resources/**/*.{html,js,ts,jsx,tsx,vue,php,blade.php}',
+        './resources/**/*.blade.php',
+        './resources/**/*.php',
+        './resources/**/*.{html,js,ts,jsx,tsx,vue}',
         './app/**/*.php',
         './routes/**/*.php',
         './storage/framework/views/*.php',
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
     ],
-
-    // 動的に組み立てるクラスや、テンプレート検出漏れを防ぐ
+    // 動的クラス・検出漏れ対策。まず基本ユーティリティを確実に出力する。
     safelist: [
-        {
-            pattern: /^(w|h|min-w|min-h|max-w|max-h)-(0|px|0\\.5|1|1\\.5|2|2\\.5|3|3\\.5|4|5|6|7|8|9|10|11|12|14|16|20|24|28|32|36|40|44|48|52|56|60|64|72|80|最|full|screen|auto|fit|min|max)$/,
-        },
+        'w-10', 'h-10', 'w-12', 'h-12', 'w-16', 'h-16',
+        'w-20', 'h-20', 'w-24', 'h-24', 'w-32', 'h-32',
+        'w-full', 'h-full', 'w-screen', 'h-screen',
+        'min-w-0', 'min-h-0', 'max-w-full', 'max-h-full',
+        'flex', 'inline-flex', 'grid', 'hidden', 'block',
+        'items-center', 'justify-center', 'gap-1', 'gap-2',
+        'p-1', 'p-2', 'p-4', 'm-1', 'm-2', 'm-4',
+        'rounded', 'rounded-md', 'rounded-lg',
     ],
-
     theme: {
         extend: {
             fontFamily: {
@@ -31,6 +35,5 @@ export default {
             },
         },
     },
-
     plugins: [forms, aspectRatio],
 };
