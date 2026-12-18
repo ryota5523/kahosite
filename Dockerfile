@@ -1,4 +1,4 @@
-# Build the Laravel Vite assets.
+# Build the frontend assets.
 FROM node:24-bookworm-slim AS frontend
 
 WORKDIR /app
@@ -45,7 +45,7 @@ RUN composer install \
     --no-scripts
 
 COPY . .
-COPY --from=frontend /app/public/build ./public/build
+COPY --from=frontend /app/public/assets ./public/assets
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
